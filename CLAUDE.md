@@ -32,7 +32,8 @@ config schema in `shared/src/widgets.ts`.
 
 - Boards, calendars and photos are private to signed-in people and paired screens. Every new endpoint
   needs that check.
-- Passwords and tokens are encrypted at rest and never logged.
+- Sign-in passwords are hashed with scrypt. Calendar passwords and tokens are encrypted at rest. None of
+  them are ever logged.
 - Calendar writes use ETag checks, so a change made elsewhere is never silently overwritten.
 - Boards already saved must still load after an update.
 
